@@ -2163,3 +2163,11 @@ from. Downloadable is not the same as licensed. It is the one benchmark of the 1
 WebArena, WorkArena, BrowseComp, OSWorld, Aider Polyglot.
 
 **Update on the Lab 5 Task 1 rule (TSAI 28 Nov Lab Rules #1):** TSAI confirmed on 28 Nov that **NC, ND and unstated licences are allowed for all data, post-training data too** — fill in the licence and where it was found, and if a model made the data, also write the model and the licence terms of that model. Every evaluation row above is already permissive (`MIT`, `Apache-2.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`); `BBH` (`MIT` on original release, unstated on Hub mirror) is eligible under this rule, while **HellaSwag remains `excluded` due to the 2026-09-14 wikiHow DMCA takedown (HTTP 451)**, not because of an NC/ND tag. Earlier NC/ND/unstated rows marked `excluded` in historical Gate 2/3 tables stay documented as historical entries until re-reviewed for staging.
+
+### `rl-math-omr-aops-v1` — Nemotron-RL-math-OpenMathReasoning (AoPS)
+
+- **Set:** `rl-math-omr-aops-v1`
+- **Source:** `nvidia/Nemotron-RL-math-OpenMathReasoning` at revision `219bf0170cd87cd5db2bbf33715ce9ea43a2c59c`. 109,246 rows, 41,180 with exact-number answers. F2 after build: 0 flagged. Delivered by Team 1 (Data A) in #914; built by `teams/01-data-a/post_training/build_rl_math_pool.py`.
+- **Licence:** `cc-by-4.0` — HF card at revision `219bf017` ("ready for commercial use"). `license_source` recorded.
+- **Generator:** problem text: human (AoPS forum posts); problems refined and answers extracted with **Qwen2.5-32B-Instruct**, Apache-2.0 (per the OpenMathReasoning card, arXiv 2504.16891).
+- **Decision:** `included` — permissive licence, generator terms recorded, F2 clean.

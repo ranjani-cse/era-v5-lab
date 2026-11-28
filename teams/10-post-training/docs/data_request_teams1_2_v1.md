@@ -47,11 +47,18 @@ Every RL prompt pool must exclude all benchmark items (never train on `MATH`, `H
 
 ---
 
-## 4. Teams 1 & 2 Reply & Gap Tracking (to be filled upon reply)
+## 4. Teams 1 & 2 Reply & Gap Tracking
 
 | Request Area | Partner Team | Status (28 Nov) | Reply / Parquet & `pack_table` Pointer | Identified Gaps |
 |---|---|---|---|---|
-| SFT Code / Agentic / Tool / Math / Long Context | Team 1 (Data A) | Sent 28 Nov | *Awaiting Team 1 reply* | `OCR-2` shards `0–3` ready via `#565` recipe; full SFT mix parquet staging & long-context share pending |
-| SFT Indic (10 languages) | Team 2 (Data B) | Sent 28 Nov | *Awaiting Team 2 reply* | `aya_collection` lacks Odia (`or`) and has low Hindi count; native packs needed across all 10 scripts |
-| RL Code & Math pools | Team 1 (Data A) | Sent 28 Nov | *Awaiting Team 1 reply* | Code pool v1 pinned (`#564`, 3,251 train); non-benchmark RL math pool not yet staged (`rl-math-hendrycks` excluded) |
-| RL Indic templates & pools | Team 2 (Data B) | Sent 28 Nov | *Awaiting Team 2 reply* | 6 templates (`hi`, `ta`) signed off (`#781`); missing human templates for `te, kn, bn, mr, gu, ml, or, pa` |
+| SFT Code / Agentic / Tool / Math / Long Context | Team 1 (Data A) | **Received — #914** | `teams/01-data-a/post_training/data_request_reply_v1.md` + `pack_table_post_training_v1.json`. Candidates pinned with sizes, licences, generators and F2 rates; each above requested volumes | `OCR-2` shards `0–3` ready via `#565` recipe; long-context share to confirm |
+| SFT Indic (10 languages) | Team 2 (Data B) | *Awaiting Team 2 reply* | — | `aya_collection` lacks Odia (`or`) and has low Hindi count; native packs needed across all 10 scripts |
+| RL Code & Math pools | Team 1 (Data A) | **Received — #914** | `rl-math-omr-aops-v1`: 109,246 rows, 41,180 exact-number answers, F2 0 flagged, `cc-by-4.0`, generator Qwen2.5-32B-Instruct (Apache-2.0), pinned revision `219bf017…`, sha256 `56394b30…` | Code pool v1 pinned (`#564`, 3,251 train); no math gap now |
+| RL Indic templates & pools | Team 2 (Data B) | *Awaiting Team 2 reply* | — | 6 templates (`hi`, `ta`) signed off (`#781`); missing human templates for `te, kn, bn, mr, gu, ml, or, pa` |
+
+**Team 1 reply summary (#914, received 28 Nov):**
+- RL math pool v1 built: 109,246 AoPS problems, 41,180 with exact-number answers, F2 0 flagged, `pack_table` row includes generator + licence.
+- SFT candidates pinned for code, agentic, tool calling, math/general, long context — all above G10's volumes, with sizes, licences, generators and F2 rates.
+- Full table to land in #882 on Monday.
+
+**Still open:** Team 2's reply (Indic SFT + Indic RL pools + the 8 missing RL languages); native reviewer names for the 8 languages from Sai Teja.
